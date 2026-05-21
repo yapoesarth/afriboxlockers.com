@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1b5e20" />
+  <meta name="description" content="Afribox — Smart Locker Network. Le réseau panafricain de consignes connectées arrive bientôt." />
+
+  <title>Afribox — Under Construction</title>
+
+  <link rel="icon" type="image/svg+xml" href="Afribox_1.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ─── ARRIÈRE-PLAN VIVANT ─── -->
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora__blob aurora__blob--1"></span>
+    <span class="aurora__blob aurora__blob--2"></span>
+    <span class="aurora__blob aurora__blob--3"></span>
+  </div>
+
+  <svg class="network" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <!-- Définition d'un "locker" -->
+      <symbol id="locker" viewBox="0 0 40 40">
+        <rect x="2" y="2" width="36" height="36" rx="8" ry="8"
+              fill="currentColor" fill-opacity="0.06"
+              stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2"/>
+        <circle cx="29" cy="20" r="1.6" fill="currentColor" fill-opacity="0.35"/>
+      </symbol>
+
+      <!-- Filtre lueur pour les lockers actifs -->
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <g color="#1b5e20">
+      <!-- Grille de 6 rangées × 12 colonnes, décalée en quinconce -->
+      <!-- Rangée 1 -->
+      <use href="#locker" x="40"   y="60"   width="40" height="40"/>
+      <use href="#locker" x="170"  y="60"   width="40" height="40"/>
+      <use href="#locker" x="300"  y="60"   width="40" height="40"/>
+      <use href="#locker" x="430"  y="60"   width="40" height="40" class="locker-pulse" style="animation-delay:.2s"/>
+      <use href="#locker" x="560"  y="60"   width="40" height="40"/>
+      <use href="#locker" x="1080" y="60"   width="40" height="40"/>
+      <use href="#locker" x="1210" y="60"   width="40" height="40" class="locker-pulse" style="animation-delay:1.8s"/>
+      <use href="#locker" x="1340" y="60"   width="40" height="40"/>
+      <use href="#locker" x="1470" y="60"   width="40" height="40"/>
+
+      <!-- Rangée 2 -->
+      <use href="#locker" x="105"  y="190"  width="40" height="40" class="locker-pulse" style="animation-delay:.6s"/>
+      <use href="#locker" x="235"  y="190"  width="40" height="40"/>
+      <use href="#locker" x="365"  y="190"  width="40" height="40"/>
+      <use href="#locker" x="495"  y="190"  width="40" height="40"/>
+      <use href="#locker" x="1145" y="190"  width="40" height="40"/>
+      <use href="#locker" x="1275" y="190"  width="40" height="40"/>
+      <use href="#locker" x="1405" y="190"  width="40" height="40" class="locker-pulse" style="animation-delay:3.2s"/>
+
+      <!-- Rangée 3 -->
+      <use href="#locker" x="40"   y="320"  width="40" height="40"/>
+      <use href="#locker" x="170"  y="320"  width="40" height="40"/>
+      <use href="#locker" x="300"  y="320"  width="40" height="40" class="locker-pulse" style="animation-delay:1.2s"/>
+      <use href="#locker" x="1080" y="320"  width="40" height="40"/>
+      <use href="#locker" x="1210" y="320"  width="40" height="40"/>
+      <use href="#locker" x="1470" y="320"  width="40" height="40"/>
+
+      <!-- Rangée 4 -->
+      <use href="#locker" x="105"  y="450"  width="40" height="40"/>
+      <use href="#locker" x="235"  y="450"  width="40" height="40"/>
+      <use href="#locker" x="365"  y="450"  width="40" height="40"/>
+      <use href="#locker" x="1145" y="450"  width="40" height="40" class="locker-pulse" style="animation-delay:2.4s"/>
+      <use href="#locker" x="1275" y="450"  width="40" height="40"/>
+      <use href="#locker" x="1405" y="450"  width="40" height="40"/>
+
+      <!-- Rangée 5 -->
+      <use href="#locker" x="40"   y="580"  width="40" height="40"/>
+      <use href="#locker" x="170"  y="580"  width="40" height="40" class="locker-pulse" style="animation-delay:4s"/>
+      <use href="#locker" x="300"  y="580"  width="40" height="40"/>
+      <use href="#locker" x="1080" y="580"  width="40" height="40"/>
+      <use href="#locker" x="1210" y="580"  width="40" height="40"/>
+      <use href="#locker" x="1340" y="580"  width="40" height="40"/>
+      <use href="#locker" x="1470" y="580"  width="40" height="40" class="locker-pulse" style="animation-delay:.9s"/>
+
+      <!-- Rangée 6 -->
+      <use href="#locker" x="105"  y="710"  width="40" height="40"/>
+      <use href="#locker" x="235"  y="710"  width="40" height="40"/>
+      <use href="#locker" x="365"  y="710"  width="40" height="40" class="locker-pulse" style="animation-delay:2.8s"/>
+      <use href="#locker" x="1145" y="710"  width="40" height="40"/>
+      <use href="#locker" x="1275" y="710"  width="40" height="40"/>
+      <use href="#locker" x="1405" y="710"  width="40" height="40"/>
+
+      <!-- Rangée 7 (basse) -->
+      <use href="#locker" x="40"   y="840"  width="40" height="40"/>
+      <use href="#locker" x="170"  y="840"  width="40" height="40"/>
+      <use href="#locker" x="300"  y="840"  width="40" height="40"/>
+      <use href="#locker" x="430"  y="840"  width="40" height="40"/>
+      <use href="#locker" x="1080" y="840"  width="40" height="40" class="locker-pulse" style="animation-delay:1.5s"/>
+      <use href="#locker" x="1210" y="840"  width="40" height="40"/>
+      <use href="#locker" x="1340" y="840"  width="40" height="40"/>
+      <use href="#locker" x="1470" y="840"  width="40" height="40"/>
+    </g>
+
+    <!-- ── Flux de "paquets" entre les nœuds ── -->
+    <g class="flows" stroke="#26a25c" stroke-width="1.2" fill="none" opacity="0.6">
+      <path id="flow-1" d="M 60 80 C 200 200, 400 80, 480 200" stroke-dasharray="4 6"/>
+      <path id="flow-2" d="M 480 200 C 600 280, 200 400, 320 470" stroke-dasharray="4 6"/>
+      <path id="flow-3" d="M 1230 80 C 1400 250, 1100 400, 1165 470" stroke-dasharray="4 6"/>
+      <path id="flow-4" d="M 1100 600 C 1300 700, 1400 850, 1490 600" stroke-dasharray="4 6"/>
+    </g>
+
+    <!-- Particules qui voyagent le long des flux (paquets) -->
+    <g filter="url(#glow)">
+      <circle r="3.5" fill="#26a25c">
+        <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#flow-1"/>
+        </animateMotion>
+      </circle>
+      <circle r="3.5" fill="#72c18a">
+        <animateMotion dur="7.5s" begin="1.2s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#flow-2"/>
+        </animateMotion>
+      </circle>
+      <circle r="3.5" fill="#26a25c">
+        <animateMotion dur="6.8s" begin=".4s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#flow-3"/>
+        </animateMotion>
+      </circle>
+      <circle r="3.5" fill="#72c18a">
+        <animateMotion dur="8s" begin="2s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#flow-4"/>
+        </animateMotion>
+      </circle>
+    </g>
+  </svg>
+
+  <!-- Voile pour ramener du contraste sur le centre -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- ─── CONTENU ─── -->
+  <main class="page">
+
+    <header class="topbar">
+      <span class="status">
+        <span class="status__dot"></span>
+        Réseau en construction · Lancement imminent
+      </span>
+    </header>
+
+    <section class="hero">
+      <!-- Colonne gauche : message -->
+      <div class="hero__text">
+        <span class="eyebrow">AFRIBOX&nbsp;·&nbsp;Smart Locker Network</span>
+
+        <h1 class="title">
+          <span class="title__line">UNDER</span>
+          <span class="title__line title__line--accent">CONSTRUCTION.</span>
+        </h1>
+
+        <p class="lede">
+          Le réseau panafricain de consignes intelligentes — déployé d'abord
+          en Côte d'Ivoire. Une infrastructure partagée, sécurisée, disponible
+          <strong>24/7</strong>, pensée pour le commerce, la logistique et la
+          livraison du dernier kilomètre.
+        </p>
+
+        <ul class="features">
+          <li><span class="dot"></span>Dépôt &amp; retrait sans contact via code unique</li>
+          <li><span class="dot"></span>Notifications temps réel — WhatsApp, SMS, e-mail</li>
+          <li><span class="dot"></span>4 tailles de compartiments — du petit colis au format XL</li>
+          <li><span class="dot"></span>Wallet, paiement intégré et tableau de bord opérateur</li>
+        </ul>
+
+        <div class="tech-strip" aria-label="Capacités technologiques">
+          <span class="chip">Casiers connectés</span>
+          <span class="chip">Codes à usage unique</span>
+          <span class="chip">WhatsApp Flow</span>
+          <span class="chip">Tableau de bord temps réel</span>
+        </div>
+
+        <form class="signup" id="signupForm" novalidate aria-describedby="signupHint">
+          <div class="signup__field">
+            <label for="email" class="sr-only">Adresse e-mail</label>
+            <input
+              class="signup__input"
+              type="email"
+              id="email"
+              name="email"
+              placeholder="vous@exemple.com"
+              autocomplete="email"
+              required
+            />
+            <button class="signup__btn" type="submit">
+              <span class="signup__btn-label">Être prévenu·e</span>
+              <span class="signup__btn-spinner" aria-hidden="true"></span>
+              <svg class="signup__btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+
+          <p class="signup__hint" id="signupHint">
+            Pas de spam — un seul e-mail, le jour du lancement.
+          </p>
+
+          <p class="signup__feedback signup__feedback--error" role="alert" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
+            </svg>
+            <span class="signup__feedback-text"></span>
+          </p>
+
+          <div class="signup__success" role="status" hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/>
+            </svg>
+            <div>
+              <strong>Merci !</strong>
+              <span>On vous écrit dès l'ouverture du réseau.</span>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Colonne droite : logo avec parallax 3D -->
+      <div class="hero__logo" id="logoTilt" aria-hidden="false">
+        <div class="hero__logo-inner">
+          <img
+            src="Afribox_1.svg"
+            alt="Logo Afribox — Smart Locker Network"
+            width="520"
+            height="724"
+            draggable="false"
+          />
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>&copy; <span id="year"></span> Afribox SARL · Smart Locker Network</span>
+      <span class="footer__sep">·</span>
+      <span>Plateau, Abidjan — Côte d'Ivoire</span>
+    </footer>
+  </main>
+
+  <script>
+    // Année dynamique
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ─── Formulaire de pré-inscription ───
+    // Pour l'instant : validation HTML5 + stockage localStorage (volatile, par navigateur)
+    // À brancher plus tard sur l'API Postgres (POST /api/subscribe)
+    (function () {
+      const form     = document.getElementById('signupForm');
+      if (!form) return;
+      const input    = form.querySelector('.signup__input');
+      const btn      = form.querySelector('.signup__btn');
+      const field    = form.querySelector('.signup__field');
+      const hint     = form.querySelector('.signup__hint');
+      const errBox   = form.querySelector('.signup__feedback--error');
+      const errText  = form.querySelector('.signup__feedback-text');
+      const success  = form.querySelector('.signup__success');
+
+      const STORAGE_KEY = 'afribox_leads';
+
+      function showError(msg) {
+        errText.textContent = msg;
+        errBox.hidden = false;
+        input.setAttribute('aria-invalid', 'true');
+      }
+      function clearError() {
+        errBox.hidden = true;
+        input.removeAttribute('aria-invalid');
+      }
+
+      input.addEventListener('input', clearError);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearError();
+
+        const email = input.value.trim();
+        if (!email) {
+          showError('Renseigne ton adresse e-mail.');
+          input.focus();
+          return;
+        }
+        if (!input.checkValidity()) {
+          showError('L\'adresse e-mail ne semble pas valide.');
+          input.focus();
+          return;
+        }
+
+        // État de chargement
+        form.classList.add('is-loading');
+        btn.disabled = true;
+
+        // Simule un appel réseau — sera remplacé par fetch('/api/subscribe', {...}) quand le backend Postgres sera en place
+        setTimeout(function () {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            const list = raw ? JSON.parse(raw) : [];
+            const already = list.some(function (entry) {
+              return (entry && entry.email || '').toLowerCase() === email.toLowerCase();
+            });
+            if (!already) {
+              list.push({
+                email: email,
+                ts: new Date().toISOString(),
+                ua: navigator.userAgent.slice(0, 120)
+              });
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            }
+          } catch (err) {
+            // localStorage indisponible (mode privé strict, etc.) — on continue quand même
+          }
+
+          // État succès
+          form.classList.remove('is-loading');
+          form.classList.add('is-success');
+          field.hidden = true;
+          hint.hidden  = true;
+          success.hidden = false;
+        }, 700);
+      });
+    })();
+
+    // Parallax 3D du logo (désactivé si l'utilisateur préfère moins de mouvement)
+    (function () {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) return;
+
+      const wrap  = document.getElementById('logoTilt');
+      const inner = wrap && wrap.querySelector('.hero__logo-inner');
+      if (!wrap || !inner) return;
+
+      let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+      let rafId = null;
+
+      function onMove(e) {
+        const rect = wrap.getBoundingClientRect();
+        const cx = rect.left + rect.width  / 2;
+        const cy = rect.top  + rect.height / 2;
+        // -1..+1
+        const px = (e.clientX - cx) / (rect.width  / 2);
+        const py = (e.clientY - cy) / (rect.height / 2);
+        targetY = Math.max(-1, Math.min(1, px)) *  10;  // rotateY
+        targetX = Math.max(-1, Math.min(1, py)) * -10;  // rotateX
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      }
+
+      function onLeave() {
+        targetX = 0; targetY = 0;
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      }
+
+      function animate() {
+        currentX += (targetX - currentX) * 0.12;
+        currentY += (targetY - currentY) * 0.12;
+        inner.style.transform =
+          'rotateX(' + currentX.toFixed(2) + 'deg) ' +
+          'rotateY(' + currentY.toFixed(2) + 'deg)';
+        if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+          rafId = requestAnimationFrame(animate);
+        } else {
+          rafId = null;
+        }
+      }
+
+      window.addEventListener('mousemove', onMove, { passive: true });
+      document.addEventListener('mouseleave', onLeave);
+    })();
+  </script>
+</body>
+</html>

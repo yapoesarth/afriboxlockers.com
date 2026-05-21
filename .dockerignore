@@ -1,0 +1,6 @@
+# Tout exclure par défaut, puis ré-inclure ce qui doit aller dans l'image
+*
+
+# ── Code & assets servis ──
+!Dockerfile
+!site/
