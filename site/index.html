@@ -3,187 +3,98 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#1b5e20" />
-  <meta name="description" content="Afribox — Smart Locker Network. Le réseau panafricain de consignes connectées arrive bientôt." />
+  <meta name="theme-color" content="#050807" />
+  <meta name="description" content="Afribox — Smart Locker Network. Casiers connectés intelligents accessibles 24h/24, pour particuliers, marchands et villes africaines." />
+  <title>Afribox — Vos colis vous attendent. Toujours.</title>
 
-  <title>Afribox — Coming Soon</title>
-
-  <link rel="icon" type="image/svg+xml" href="Afribox_1.svg" />
+  <link rel="icon" type="image/svg+xml" href="afribox-logo-mono.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- ─── ARRIÈRE-PLAN VIVANT ─── -->
+  <!-- Magnetic cursor ring -->
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Locker grid (background animé) -->
+  <div class="locker-grid-bg" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <symbol id="bg-locker" viewBox="0 0 40 40">
+          <rect x="2" y="2" width="36" height="36" rx="6" ry="6"
+                fill="currentColor" fill-opacity="0.04"
+                stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>
+          <circle cx="30" cy="20" r="1.4" fill="currentColor" fill-opacity="0.4"/>
+        </symbol>
+      </defs>
+      <g color="#4ade80" id="bgLockers"></g>
+    </svg>
+  </div>
+
+  <!-- Aurora vivante -->
   <div class="aurora" aria-hidden="true">
     <span class="aurora__blob aurora__blob--1"></span>
     <span class="aurora__blob aurora__blob--2"></span>
     <span class="aurora__blob aurora__blob--3"></span>
   </div>
 
-  <svg class="network" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <!-- Définition d'un "locker" -->
-      <symbol id="locker" viewBox="0 0 40 40">
-        <rect x="2" y="2" width="36" height="36" rx="8" ry="8"
-              fill="currentColor" fill-opacity="0.06"
-              stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2"/>
-        <circle cx="29" cy="20" r="1.6" fill="currentColor" fill-opacity="0.35"/>
-      </symbol>
+  <!-- ───── Top bar ───── -->
+  <header class="topbar">
+    <a href="#hero" class="topbar__brand">
+      <img src="afribox-logo-horizontal.svg" alt="Afribox" />
+    </a>
+    <nav class="topbar__nav">
+      <a href="#how-it-works">Comment ça marche</a>
+      <a href="#use-cases">Cas d'usage</a>
+      <a href="#network">Réseau</a>
+      <a href="#voices">Avis</a>
+    </nav>
+    <span class="topbar__pill">
+      <span class="dot"></span>
+      Lancement imminent
+    </span>
+  </header>
 
-      <!-- Filtre lueur pour les lockers actifs -->
-      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-        <feGaussianBlur stdDeviation="3" result="blur"/>
-        <feMerge>
-          <feMergeNode in="blur"/>
-          <feMergeNode in="SourceGraphic"/>
-        </feMerge>
-      </filter>
-    </defs>
+  <!-- ───── HERO ───── -->
+  <section class="section hero" id="hero">
+    <div class="container hero__grid">
 
-    <g color="#1b5e20">
-      <!-- Grille de 6 rangées × 12 colonnes, décalée en quinconce -->
-      <!-- Rangée 1 -->
-      <use href="#locker" x="40"   y="60"   width="40" height="40"/>
-      <use href="#locker" x="170"  y="60"   width="40" height="40"/>
-      <use href="#locker" x="300"  y="60"   width="40" height="40"/>
-      <use href="#locker" x="430"  y="60"   width="40" height="40" class="locker-pulse" style="animation-delay:.2s"/>
-      <use href="#locker" x="560"  y="60"   width="40" height="40"/>
-      <use href="#locker" x="1080" y="60"   width="40" height="40"/>
-      <use href="#locker" x="1210" y="60"   width="40" height="40" class="locker-pulse" style="animation-delay:1.8s"/>
-      <use href="#locker" x="1340" y="60"   width="40" height="40"/>
-      <use href="#locker" x="1470" y="60"   width="40" height="40"/>
-
-      <!-- Rangée 2 -->
-      <use href="#locker" x="105"  y="190"  width="40" height="40" class="locker-pulse" style="animation-delay:.6s"/>
-      <use href="#locker" x="235"  y="190"  width="40" height="40"/>
-      <use href="#locker" x="365"  y="190"  width="40" height="40"/>
-      <use href="#locker" x="495"  y="190"  width="40" height="40"/>
-      <use href="#locker" x="1145" y="190"  width="40" height="40"/>
-      <use href="#locker" x="1275" y="190"  width="40" height="40"/>
-      <use href="#locker" x="1405" y="190"  width="40" height="40" class="locker-pulse" style="animation-delay:3.2s"/>
-
-      <!-- Rangée 3 -->
-      <use href="#locker" x="40"   y="320"  width="40" height="40"/>
-      <use href="#locker" x="170"  y="320"  width="40" height="40"/>
-      <use href="#locker" x="300"  y="320"  width="40" height="40" class="locker-pulse" style="animation-delay:1.2s"/>
-      <use href="#locker" x="1080" y="320"  width="40" height="40"/>
-      <use href="#locker" x="1210" y="320"  width="40" height="40"/>
-      <use href="#locker" x="1470" y="320"  width="40" height="40"/>
-
-      <!-- Rangée 4 -->
-      <use href="#locker" x="105"  y="450"  width="40" height="40"/>
-      <use href="#locker" x="235"  y="450"  width="40" height="40"/>
-      <use href="#locker" x="365"  y="450"  width="40" height="40"/>
-      <use href="#locker" x="1145" y="450"  width="40" height="40" class="locker-pulse" style="animation-delay:2.4s"/>
-      <use href="#locker" x="1275" y="450"  width="40" height="40"/>
-      <use href="#locker" x="1405" y="450"  width="40" height="40"/>
-
-      <!-- Rangée 5 -->
-      <use href="#locker" x="40"   y="580"  width="40" height="40"/>
-      <use href="#locker" x="170"  y="580"  width="40" height="40" class="locker-pulse" style="animation-delay:4s"/>
-      <use href="#locker" x="300"  y="580"  width="40" height="40"/>
-      <use href="#locker" x="1080" y="580"  width="40" height="40"/>
-      <use href="#locker" x="1210" y="580"  width="40" height="40"/>
-      <use href="#locker" x="1340" y="580"  width="40" height="40"/>
-      <use href="#locker" x="1470" y="580"  width="40" height="40" class="locker-pulse" style="animation-delay:.9s"/>
-
-      <!-- Rangée 6 -->
-      <use href="#locker" x="105"  y="710"  width="40" height="40"/>
-      <use href="#locker" x="235"  y="710"  width="40" height="40"/>
-      <use href="#locker" x="365"  y="710"  width="40" height="40" class="locker-pulse" style="animation-delay:2.8s"/>
-      <use href="#locker" x="1145" y="710"  width="40" height="40"/>
-      <use href="#locker" x="1275" y="710"  width="40" height="40"/>
-      <use href="#locker" x="1405" y="710"  width="40" height="40"/>
-
-      <!-- Rangée 7 (basse) -->
-      <use href="#locker" x="40"   y="840"  width="40" height="40"/>
-      <use href="#locker" x="170"  y="840"  width="40" height="40"/>
-      <use href="#locker" x="300"  y="840"  width="40" height="40"/>
-      <use href="#locker" x="430"  y="840"  width="40" height="40"/>
-      <use href="#locker" x="1080" y="840"  width="40" height="40" class="locker-pulse" style="animation-delay:1.5s"/>
-      <use href="#locker" x="1210" y="840"  width="40" height="40"/>
-      <use href="#locker" x="1340" y="840"  width="40" height="40"/>
-      <use href="#locker" x="1470" y="840"  width="40" height="40"/>
-    </g>
-
-    <!-- ── Flux de "paquets" entre les nœuds ── -->
-    <g class="flows" stroke="#26a25c" stroke-width="1.2" fill="none" opacity="0.6">
-      <path id="flow-1" d="M 60 80 C 200 200, 400 80, 480 200" stroke-dasharray="4 6"/>
-      <path id="flow-2" d="M 480 200 C 600 280, 200 400, 320 470" stroke-dasharray="4 6"/>
-      <path id="flow-3" d="M 1230 80 C 1400 250, 1100 400, 1165 470" stroke-dasharray="4 6"/>
-      <path id="flow-4" d="M 1100 600 C 1300 700, 1400 850, 1490 600" stroke-dasharray="4 6"/>
-    </g>
-
-    <!-- Particules qui voyagent le long des flux (paquets) -->
-    <g filter="url(#glow)">
-      <circle r="3.5" fill="#26a25c">
-        <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
-          <mpath href="#flow-1"/>
-        </animateMotion>
-      </circle>
-      <circle r="3.5" fill="#72c18a">
-        <animateMotion dur="7.5s" begin="1.2s" repeatCount="indefinite" rotate="auto">
-          <mpath href="#flow-2"/>
-        </animateMotion>
-      </circle>
-      <circle r="3.5" fill="#26a25c">
-        <animateMotion dur="6.8s" begin=".4s" repeatCount="indefinite" rotate="auto">
-          <mpath href="#flow-3"/>
-        </animateMotion>
-      </circle>
-      <circle r="3.5" fill="#72c18a">
-        <animateMotion dur="8s" begin="2s" repeatCount="indefinite" rotate="auto">
-          <mpath href="#flow-4"/>
-        </animateMotion>
-      </circle>
-    </g>
-  </svg>
-
-  <!-- Voile pour ramener du contraste sur le centre -->
-  <div class="vignette" aria-hidden="true"></div>
-
-  <!-- ─── CONTENU ─── -->
-  <main class="page">
-
-    <header class="topbar">
-      <span class="status">
-        <span class="status__dot"></span>
-        Réseau en construction · Lancement imminent
-      </span>
-    </header>
-
-    <section class="hero">
-      <!-- Colonne gauche : message -->
       <div class="hero__text">
-        <span class="eyebrow">AFRIBOX&nbsp;·&nbsp;Smart Locker Network</span>
-
+        <span class="eyebrow">Smart Locker Network · Afrique</span>
         <h1 class="title">
-          <span class="title__line">Coming</span>
-          <span class="title__line title__line--accent">Soon.</span>
+          <span class="title__line split-text" data-split="word">Vos colis vous</span>
+          <span class="title__line split-text" data-split="word">attendent.</span>
+          <span class="title__line title__line--accent split-text" data-split="word">Toujours.</span>
         </h1>
-
         <p class="lede">
-          Le réseau panafricain de consignes intelligentes — déployé d'abord
-          en Côte d'Ivoire. Une infrastructure partagée, sécurisée, disponible
-          <strong>24/7</strong>, pensée pour le commerce, la logistique et la
-          livraison du dernier kilomètre.
+          Des casiers intelligents accessibles <strong>24h/24</strong>.
+          Pas de rendez-vous. Pas d'attente. Juste votre code et votre colis.
         </p>
 
-        <ul class="features">
-          <li><span class="dot"></span>Dépôt &amp; retrait sans contact via code unique</li>
-          <li><span class="dot"></span>Notifications temps réel — WhatsApp, SMS, e-mail</li>
-          <li><span class="dot"></span>4 tailles de compartiments — du petit colis au format XL</li>
-          <li><span class="dot"></span>Wallet, paiement intégré et tableau de bord opérateur</li>
-        </ul>
-
-        <div class="tech-strip" aria-label="Capacités technologiques">
-          <span class="chip">Casiers connectés</span>
-          <span class="chip">Codes à usage unique</span>
-          <span class="chip">WhatsApp Flow</span>
-          <span class="chip">Tableau de bord temps réel</span>
+        <div class="hero-bullets">
+          <div class="hero-bullet">
+            <span class="hero-bullet__icon">⏱</span>
+            <div>
+              <div class="hero-bullet__h">24h/24</div>
+              <div class="hero-bullet__s">Sans rendez-vous</div>
+            </div>
+          </div>
+          <div class="hero-bullet">
+            <span class="hero-bullet__icon">🔐</span>
+            <div>
+              <div class="hero-bullet__h">Sécurisé</div>
+              <div class="hero-bullet__s">Code unique</div>
+            </div>
+          </div>
+          <div class="hero-bullet">
+            <span class="hero-bullet__icon">📱</span>
+            <div>
+              <div class="hero-bullet__h">Mobile</div>
+              <div class="hero-bullet__s">Appli · Web · WhatsApp</div>
+            </div>
+          </div>
         </div>
 
         <form class="signup" id="signupForm" novalidate aria-describedby="signupHint">
@@ -191,193 +102,595 @@
             <label for="email" class="sr-only">Adresse e-mail</label>
             <input
               class="signup__input"
-              type="email"
-              id="email"
-              name="email"
+              type="email" id="email" name="email"
               placeholder="vous@exemple.com"
-              autocomplete="email"
-              required
-            />
-            <button class="signup__btn" type="submit">
+              autocomplete="email" required />
+            <button class="signup__btn magnetic" type="submit" data-magnet="0.4">
               <span class="signup__btn-label">Être prévenu·e</span>
-              <span class="signup__btn-spinner" aria-hidden="true"></span>
-              <svg class="signup__btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14M13 5l7 7-7 7"/>
               </svg>
             </button>
           </div>
-
           <p class="signup__hint" id="signupHint">
-            Pas de spam — un seul e-mail, le jour du lancement.
+            Pas de spam — un seul e-mail le jour du lancement.
           </p>
-
           <p class="signup__feedback signup__feedback--error" role="alert" hidden>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
-            </svg>
             <span class="signup__feedback-text"></span>
           </p>
-
           <div class="signup__success" role="status" hidden>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/>
-            </svg>
-            <div>
-              <strong>Merci !</strong>
-              <span>On vous écrit dès l'ouverture du réseau.</span>
-            </div>
+            <strong>Merci !</strong>
+            <span>On vous écrit dès l'ouverture du réseau.</span>
           </div>
         </form>
       </div>
 
-      <!-- Colonne droite : logo avec parallax 3D -->
-      <div class="hero__logo" id="logoTilt" aria-hidden="false">
-        <div class="hero__logo-inner">
-          <img
-            src="Afribox_1.svg"
-            alt="Logo Afribox — Smart Locker Network"
-            width="520"
-            height="724"
-            draggable="false"
-          />
+      <!-- Phone mockup -->
+      <div class="phone-stage" id="phoneStage">
+        <div class="phone-halo" aria-hidden="true"></div>
+        <div class="phone-orbit" aria-hidden="true"></div>
+        <div class="phone-orbit phone-orbit--2" aria-hidden="true"></div>
+
+        <!-- Anneaux orbite (visibles, pointillés) -->
+        <div class="orbit-ring orbit-ring--inner" aria-hidden="true"></div>
+        <div class="orbit-ring orbit-ring--outer" aria-hidden="true"></div>
+
+        <!-- Villes en orbite (animées via JS) -->
+        <div class="city-orbit" id="cityOrbit" aria-hidden="true">
+          <span class="city-token city-token--main" data-orbit="inner" data-angle="0">
+            <span class="city-token__dot"></span>ABIDJAN ★
+          </span>
+          <span class="city-token" data-orbit="inner" data-angle="60">
+            <span class="city-token__dot"></span>COCODY
+          </span>
+          <span class="city-token" data-orbit="inner" data-angle="180">
+            <span class="city-token__dot"></span>RIVIERA
+          </span>
+          <span class="city-token" data-orbit="inner" data-angle="270">
+            <span class="city-token__dot"></span>MARCORY
+          </span>
+          <span class="city-token" data-orbit="outer" data-angle="20">
+            <span class="city-token__dot"></span>DAKAR
+          </span>
+          <span class="city-token" data-orbit="outer" data-angle="80">
+            <span class="city-token__dot"></span>LAGOS
+          </span>
+          <span class="city-token" data-orbit="outer" data-angle="140">
+            <span class="city-token__dot"></span>ACCRA
+          </span>
+          <span class="city-token" data-orbit="outer" data-angle="220">
+            <span class="city-token__dot"></span>NAIROBI
+          </span>
+          <span class="city-token" data-orbit="outer" data-angle="290">
+            <span class="city-token__dot"></span>CASABLANCA
+          </span>
+          <span class="city-token" data-orbit="outer" data-angle="340">
+            <span class="city-token__dot"></span>YOPOUGON
+          </span>
+        </div>
+
+        <div class="float-badge float-badge--tl" aria-hidden="true">
+          <span class="float-badge__icon">📦</span>
+          <div>
+            <div>Casier 042 réservé</div>
+            <div class="float-badge__sub">ABIDJAN · COCODY</div>
+          </div>
+        </div>
+
+        <div class="float-badge float-badge--tr" aria-hidden="true">
+          <span class="float-badge__dot"></span>
+          <div>
+            <div>Code SMS reçu</div>
+            <div class="float-badge__sub">8 264</div>
+          </div>
+        </div>
+
+        <div class="float-badge float-badge--br" aria-hidden="true">
+          <span class="float-badge__icon">✓</span>
+          <div>
+            <div>Récupéré en 6 s</div>
+            <div class="float-badge__sub">PLUS DE LITIGE</div>
+          </div>
+        </div>
+
+        <div class="float-badge float-badge--bl" aria-hidden="true">
+          <span class="float-badge__icon">📍</span>
+          <div>
+            <div>3 stations à 500 m</div>
+            <div class="float-badge__sub">Ø EN LIGNE</div>
+          </div>
+        </div>
+
+        <div class="phone" id="phone">
+          <div class="phone__screen">
+            <div class="phone__island" aria-hidden="true"></div>
+            <div class="phone__statusbar" aria-hidden="true">
+              <span>9:41</span>
+              <span class="icons">●●● 5G ▮▮▮</span>
+            </div>
+
+            <!-- Frame 1: lockers proches -->
+            <div class="frame is-active" data-frame="0">
+              <span class="frame__title">À proximité</span>
+              <h3 class="frame__h">Choisis ton casier</h3>
+              <div class="locker-card">
+                <span class="locker-card__icon">📦</span>
+                <div>
+                  <div class="locker-card__name">Cocody Plaza</div>
+                  <div class="locker-card__meta">230 M · 4 MIN</div>
+                </div>
+                <span class="locker-card__avail">41/96</span>
+              </div>
+              <div class="locker-card active">
+                <span class="locker-card__icon">📦</span>
+                <div>
+                  <div class="locker-card__name">Riviera Hub</div>
+                  <div class="locker-card__meta">480 M · 6 MIN</div>
+                </div>
+                <span class="locker-card__avail">18/64</span>
+              </div>
+              <div class="locker-card">
+                <span class="locker-card__icon">📦</span>
+                <div>
+                  <div class="locker-card__name">Marcory Node</div>
+                  <div class="locker-card__meta">820 M · 12 MIN</div>
+                </div>
+                <span class="locker-card__avail">52/80</span>
+              </div>
+            </div>
+
+            <!-- Frame 2: taille -->
+            <div class="frame" data-frame="1">
+              <span class="frame__title">Compartiment</span>
+              <h3 class="frame__h">Quelle taille&nbsp;?</h3>
+              <div class="size-grid">
+                <div class="size-card">
+                  <div class="size-card__label">S</div>
+                  <div class="size-card__dim">20×15×10 cm</div>
+                  <div class="size-card__price">800 F</div>
+                </div>
+                <div class="size-card active">
+                  <div class="size-card__label">M</div>
+                  <div class="size-card__dim">40×30×20 cm</div>
+                  <div class="size-card__price">1 200 F</div>
+                </div>
+                <div class="size-card">
+                  <div class="size-card__label">L</div>
+                  <div class="size-card__dim">60×40×30 cm</div>
+                  <div class="size-card__price">2 000 F</div>
+                </div>
+                <div class="size-card">
+                  <div class="size-card__label">XL</div>
+                  <div class="size-card__dim">80×60×40 cm</div>
+                  <div class="size-card__price">3 500 F</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Frame 3: code -->
+            <div class="frame" data-frame="2">
+              <span class="frame__title">Code SMS</span>
+              <h3 class="frame__h">Votre code unique</h3>
+              <div class="code-box">
+                <div class="code-box__label">Casier 042</div>
+                <div class="code-box__digits">
+                  <span class="code-box__digit">8</span>
+                  <span class="code-box__digit">2</span>
+                  <span class="code-box__digit">6</span>
+                  <span class="code-box__digit">4</span>
+                </div>
+                <div class="code-box__hint">Tape le code sur l'écran du casier.<br/>Valide pendant 24h.</div>
+              </div>
+            </div>
+
+            <!-- Frame 4: notification -->
+            <div class="frame" data-frame="3">
+              <span class="frame__title">Notification</span>
+              <h3 class="frame__h">Votre colis est arrivé</h3>
+              <div class="notif">
+                <div class="notif__icon">📨</div>
+                <div>
+                  <div class="notif__title">Cocody Plaza · Casier 042</div>
+                  <div class="notif__body">Code 8264. Récupérable 24h/24 — pas de rendez-vous.</div>
+                  <div class="notif__time">À L'INSTANT · SMS + WHATSAPP</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Frame 5: locker s'ouvre -->
+            <div class="frame" data-frame="4">
+              <span class="frame__title">Ouverture</span>
+              <h3 class="frame__h">Le casier s'ouvre…</h3>
+              <div class="locker-open">
+                <div class="locker-open__frame">
+                  <div class="locker-open__door"></div>
+                  <div class="locker-open__inside">
+                    <span class="locker-open__pkg">📦</span>
+                  </div>
+                </div>
+                <div class="locker-open__code">8 2 6 4</div>
+                <div class="locker-open__status">DÉVERROUILLÉ</div>
+              </div>
+            </div>
+
+            <!-- Frame 6: success -->
+            <div class="frame" data-frame="5">
+              <span class="frame__title">Confirmé</span>
+              <h3 class="frame__h">Récupéré en 6 s</h3>
+              <div class="success">
+                <div class="success__ring">
+                  <span class="success__check">✓</span>
+                </div>
+                <h4 class="success__h">Tout est bon.</h4>
+                <p class="success__sub">Le casier s'est refermé.<br/>À très vite.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
 
-    <footer class="footer">
-      <span>&copy; <span id="year"></span> Afribox SARL · Smart Locker Network</span>
-      <span class="footer__sep">·</span>
-      <span>Plateau, Abidjan — Côte d'Ivoire</span>
-    </footer>
-  </main>
+    </div>
+  </section>
 
-  <script>
-    // Année dynamique
-    document.getElementById('year').textContent = new Date().getFullYear();
+  <!-- ───── PROBLEM SECTION ───── -->
+  <section class="section problem">
+    <div class="container">
+      <div class="problem__inner reveal">
+        <span class="eyebrow">Le problème qu'on règle</span>
+        <h2 class="section-title">La livraison en Afrique mérite mieux.</h2>
+        <p class="section-sub">
+          Commander en ligne, c'est prendre un risque. Adresse introuvable,
+          livreur injoignable, colis perdu. Afribox règle ça simplement&nbsp;:
+          <strong>un casier près de chez vous, un code par SMS, et c'est tout.</strong>
+        </p>
+      </div>
+    </div>
+  </section>
 
-    // ─── Formulaire de pré-inscription ───
-    // Pour l'instant : validation HTML5 + stockage localStorage (volatile, par navigateur)
-    // À brancher plus tard sur l'API Postgres (POST /api/subscribe)
-    (function () {
-      const form     = document.getElementById('signupForm');
-      if (!form) return;
-      const input    = form.querySelector('.signup__input');
-      const btn      = form.querySelector('.signup__btn');
-      const field    = form.querySelector('.signup__field');
-      const hint     = form.querySelector('.signup__hint');
-      const errBox   = form.querySelector('.signup__feedback--error');
-      const errText  = form.querySelector('.signup__feedback-text');
-      const success  = form.querySelector('.signup__success');
+  <!-- ───── HOW IT WORKS ───── -->
+  <section class="section how" id="how-it-works">
+    <div class="container">
+      <div class="how__header reveal">
+        <span class="eyebrow">Comment ça marche</span>
+        <h2 class="section-title">Trois gestes. Zéro friction.</h2>
+        <p class="section-sub">
+          De la commande au retrait, l'expérience se fait à une main —
+          en moins d'une minute.
+        </p>
+      </div>
 
-      const STORAGE_KEY = 'afribox_leads';
+      <div class="steps">
+        <div class="step reveal tilt-card">
+          <div class="step__num">01<span></span></div>
+          <div class="step__icon">📍</div>
+          <h3 class="step__h">Réservez</h3>
+          <p class="step__p">
+            Choisissez un locker près de chez vous, sélectionnez la taille
+            et la durée, payez en ligne en moins d'une minute.
+          </p>
+        </div>
+        <div class="step reveal tilt-card">
+          <div class="step__num">02<span></span></div>
+          <div class="step__icon">🔐</div>
+          <h3 class="step__h">Recevez votre code</h3>
+          <p class="step__p">
+            Le destinataire reçoit un code unique par SMS dès que le colis
+            est déposé dans le locker.
+          </p>
+        </div>
+        <div class="step reveal tilt-card">
+          <div class="step__num">03<span></span></div>
+          <div class="step__icon">📦</div>
+          <h3 class="step__h">Récupérez</h3>
+          <p class="step__p">
+            Le code ouvre le casier 24h/24. Pas de rendez-vous. Pas d'attente.
+            Capteurs anti-effraction et accusé de retrait instantané.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      function showError(msg) {
-        errText.textContent = msg;
-        errBox.hidden = false;
-        input.setAttribute('aria-invalid', 'true');
-      }
-      function clearError() {
-        errBox.hidden = true;
-        input.removeAttribute('aria-invalid');
-      }
+  <!-- ───── USE CASES ───── -->
+  <section class="section use-cases" id="use-cases">
+    <div class="container">
+      <div class="how__header reveal">
+        <span class="eyebrow">Pour qui ?</span>
+        <h2 class="section-title">Une infrastructure, trois usages.</h2>
+      </div>
 
-      input.addEventListener('input', clearError);
+      <div class="usecase-grid">
+        <article class="usecase reveal tilt-card">
+          <div class="usecase__tag">Marchands · e-commerce</div>
+          <h3 class="usecase__h">Livrez vos clients sans appel ni rendez-vous.</h3>
+          <ul class="usecase__list">
+            <li>Réseau de lockers déjà déployés à Abidjan</li>
+            <li>Intégration API ou tableau de bord clé en main</li>
+            <li>SMS automatiques aux livreurs et clients</li>
+            <li>Confirmation de livraison instantanée</li>
+          </ul>
+          <a href="#cta" class="usecase__cta">Devenir marchand partenaire →</a>
+        </article>
 
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        clearError();
+        <article class="usecase usecase--featured reveal tilt-card">
+          <div class="usecase__tag">Particuliers & Pros</div>
+          <h3 class="usecase__h">Recevez et expédiez quand ça vous arrange.</h3>
+          <ul class="usecase__list">
+            <li>Réservation en ligne en moins d'une minute</li>
+            <li>Code unique envoyé par SMS</li>
+            <li>Accessible 24h/24, 7j/7</li>
+            <li>Paiement Mobile Money ou carte</li>
+          </ul>
+          <a href="#cta" class="usecase__cta">Réserver un casier →</a>
+        </article>
 
-        const email = input.value.trim();
-        if (!email) {
-          showError('Renseigne ton adresse e-mail.');
-          input.focus();
-          return;
-        }
-        if (!input.checkValidity()) {
-          showError('L\'adresse e-mail ne semble pas valide.');
-          input.focus();
-          return;
-        }
+        <article class="usecase reveal tilt-card">
+          <div class="usecase__tag">Smart City & Opérateurs</div>
+          <h3 class="usecase__h">Une infrastructure premium, discrète et durable.</h3>
+          <ul class="usecase__list">
+            <li>Déploiement sur emprise municipale ou privée</li>
+            <li>Capteurs anti-effraction, firmware signé</li>
+            <li>Console opérateur en temps réel</li>
+            <li>Solaire + délestage intelligent</li>
+          </ul>
+          <a href="#cta" class="usecase__cta">Parler à un humain →</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
-        // État de chargement
-        form.classList.add('is-loading');
-        btn.disabled = true;
+  <!-- ───── STATS BAND ───── -->
+  <section class="section stats-band">
+    <div class="container">
+      <div class="stats-band__grid reveal">
+        <div class="stat-tile">
+          <div class="stat-tile__num counter" data-count-to="60" data-count-suffix="s">0s</div>
+          <div class="stat-tile__label">Dépôt livreur</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile__num counter" data-count-to="12" data-count-suffix="">0</div>
+          <div class="stat-tile__label">Points de retrait en 4 mois</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile__num counter" data-count-to="24" data-count-suffix="/7">0/7</div>
+          <div class="stat-tile__label">Accessible</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile__num counter" data-count-to="100" data-count-suffix="%">0%</div>
+          <div class="stat-tile__label">Sans rendez-vous</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        // Simule un appel réseau — sera remplacé par fetch('/api/subscribe', {...}) quand le backend Postgres sera en place
-        setTimeout(function () {
-          try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            const list = raw ? JSON.parse(raw) : [];
-            const already = list.some(function (entry) {
-              return (entry && entry.email || '').toLowerCase() === email.toLowerCase();
-            });
-            if (!already) {
-              list.push({
-                email: email,
-                ts: new Date().toISOString(),
-                ua: navigator.userAgent.slice(0, 120)
-              });
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-            }
-          } catch (err) {
-            // localStorage indisponible (mode privé strict, etc.) — on continue quand même
-          }
+  <!-- ───── NETWORK / VILLES ───── -->
+  <section class="section network" id="network">
+    <div class="container network__grid">
+      <div class="network__copy reveal">
+        <span class="eyebrow">Réseau panafricain</span>
+        <h2 class="section-title">D'Abidjan à Casablanca.</h2>
+        <p class="section-sub" style="margin-left:0">
+          Le réseau Afribox démarre à Abidjan et se déploie dans les capitales
+          africaines — Dakar, Lagos, Accra, Nairobi, Casablanca. Une
+          infrastructure partagée, sécurisée, connectée.
+        </p>
 
-          // État succès
-          form.classList.remove('is-loading');
-          form.classList.add('is-success');
-          field.hidden = true;
-          hint.hidden  = true;
-          success.hidden = false;
-        }, 700);
-      });
-    })();
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat__num">6+</div>
+            <div class="stat__label">Villes ciblées</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num">24/7</div>
+            <div class="stat__label">Disponible</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num">~6s</div>
+            <div class="stat__label">Retrait moyen</div>
+          </div>
+        </div>
+      </div>
 
-    // Parallax 3D du logo (désactivé si l'utilisateur préfère moins de mouvement)
-    (function () {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduceMotion) return;
+      <div class="network__map reveal">
+        <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid meet">
+          <!-- Continent Afrique amélioré (silhouette plus reconnaissable) -->
+          <path class="continent"
+                d="M 130 28
+                   C 150 22, 175 20, 200 26
+                   C 225 32, 248 46, 262 68
+                   C 274 88, 280 110, 282 132
+                   C 284 155, 278 178, 272 200
+                   C 268 218, 266 235, 270 252
+                   C 274 268, 270 282, 258 295
+                   C 244 312, 226 325, 208 330
+                   C 192 334, 178 332, 168 322
+                   C 158 314, 154 304, 150 290
+                   C 144 274, 138 260, 128 248
+                   C 116 234, 104 222, 96 205
+                   C 88 188, 86 168, 90 150
+                   C 92 138, 88 128, 80 118
+                   C 72 108, 70 95, 78 84
+                   C 86 72, 100 62, 114 52
+                   C 122 44, 128 36, 130 28 Z"/>
 
-      const wrap  = document.getElementById('logoTilt');
-      const inner = wrap && wrap.querySelector('.hero__logo-inner');
-      if (!wrap || !inner) return;
+          <!-- Lignes de flux (animées) -->
+          <path class="flow-line" d="M155 55 Q200 110 185 175"/>
+          <path class="flow-line" d="M155 55 Q120 130 140 215"/>
+          <path class="flow-line" d="M88 135 Q120 175 140 215"/>
+          <path class="flow-line" d="M140 215 Q175 240 230 255"/>
+          <path class="flow-line" d="M180 215 Q200 220 195 220"/>
 
-      let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
-      let rafId = null;
+          <!-- Casablanca (Maroc, nord) -->
+          <circle class="city-pulse" cx="155" cy="55" r="4"/>
+          <circle class="city-pin" cx="155" cy="55" r="5"/>
+          <text class="city-label" x="165" y="50">CASABLANCA</text>
 
-      function onMove(e) {
-        const rect = wrap.getBoundingClientRect();
-        const cx = rect.left + rect.width  / 2;
-        const cy = rect.top  + rect.height / 2;
-        // -1..+1
-        const px = (e.clientX - cx) / (rect.width  / 2);
-        const py = (e.clientY - cy) / (rect.height / 2);
-        targetY = Math.max(-1, Math.min(1, px)) *  10;  // rotateY
-        targetX = Math.max(-1, Math.min(1, py)) * -10;  // rotateX
-        if (!rafId) rafId = requestAnimationFrame(animate);
-      }
+          <!-- Dakar (Sénégal, far west) -->
+          <circle class="city-pulse" cx="88" cy="135" r="4" style="animation-delay:.6s"/>
+          <circle class="city-pin" cx="88" cy="135" r="5"/>
+          <text class="city-label" x="36" y="132">DAKAR</text>
 
-      function onLeave() {
-        targetX = 0; targetY = 0;
-        if (!rafId) rafId = requestAnimationFrame(animate);
-      }
+          <!-- Abidjan (CI, main city) -->
+          <circle class="city-pulse city-pulse--main" cx="140" cy="215" r="5" style="animation-delay:1.2s"/>
+          <circle class="city-pin city-pin--main" cx="140" cy="215" r="6"/>
+          <text class="city-label city-label--main" x="60" y="218">ABIDJAN ★</text>
 
-      function animate() {
-        currentX += (targetX - currentX) * 0.12;
-        currentY += (targetY - currentY) * 0.12;
-        inner.style.transform =
-          'rotateX(' + currentX.toFixed(2) + 'deg) ' +
-          'rotateY(' + currentY.toFixed(2) + 'deg)';
-        if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
-          rafId = requestAnimationFrame(animate);
-        } else {
-          rafId = null;
-        }
-      }
+          <!-- Accra (Ghana) -->
+          <circle class="city-pulse" cx="162" cy="218" r="4" style="animation-delay:1.6s"/>
+          <circle class="city-pin" cx="162" cy="218" r="4"/>
+          <text class="city-label" x="142" y="240">ACCRA</text>
 
-      window.addEventListener('mousemove', onMove, { passive: true });
-      document.addEventListener('mouseleave', onLeave);
-    })();
-  </script>
+          <!-- Lagos (Nigeria) -->
+          <circle class="city-pulse" cx="195" cy="218" r="4" style="animation-delay:2s"/>
+          <circle class="city-pin" cx="195" cy="218" r="5"/>
+          <text class="city-label" x="205" y="216">LAGOS</text>
+
+          <!-- Nairobi (Kenya, est) -->
+          <circle class="city-pulse" cx="252" cy="252" r="4" style="animation-delay:2.4s"/>
+          <circle class="city-pin" cx="252" cy="252" r="5"/>
+          <text class="city-label" x="262" y="256">NAIROBI</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── VOICES / TESTIMONIALS ───── -->
+  <section class="section voices" id="voices">
+    <div class="container">
+      <div class="how__header reveal">
+        <span class="eyebrow">Ils en parlent</span>
+        <h2 class="section-title">Pourquoi ils ont choisi Afribox.</h2>
+      </div>
+
+      <div class="voices__track" id="voicesTrack">
+        <article class="voice">
+          <p class="voice__quote">«&nbsp;Avec Afribox, nos livraisons sont confirmées en minutes. Plus de litiges, plus d'appels. Mes clients reviennent commander.&nbsp;»</p>
+          <div class="voice__author">
+            <div class="voice__avatar">KK</div>
+            <div>
+              <div class="voice__name">Kadi Koffi</div>
+              <div class="voice__role">Fondatrice · Boutique Yala, Cocody</div>
+            </div>
+          </div>
+        </article>
+        <article class="voice">
+          <p class="voice__quote">«&nbsp;La qualité du matériel et la fiabilité de l'application nous ont permis de passer à 12 points de retrait en 4 mois.&nbsp;»</p>
+          <div class="voice__author">
+            <div class="voice__avatar">IN</div>
+            <div>
+              <div class="voice__name">Ibrahim N'Diaye</div>
+              <div class="voice__role">Directeur Logistique · Dakar Plaza</div>
+            </div>
+          </div>
+        </article>
+        <article class="voice">
+          <p class="voice__quote">«&nbsp;Une infrastructure premium, discrète et durable. Exactement ce qu'il fallait pour notre quartier d'affaires.&nbsp;»</p>
+          <div class="voice__author">
+            <div class="voice__avatar">FC</div>
+            <div>
+              <div class="voice__name">Fatou Camara</div>
+              <div class="voice__role">Smart City Manager · Abidjan</div>
+            </div>
+          </div>
+        </article>
+        <article class="voice">
+          <p class="voice__quote">«&nbsp;Le ROI a été visible dès le deuxième mois. L'équipe Afribox est ultra-réactive sur les demandes terrain.&nbsp;»</p>
+          <div class="voice__author">
+            <div class="voice__avatar">CD</div>
+            <div>
+              <div class="voice__name">Cheick Diop</div>
+              <div class="voice__role">CEO · ParcelGo</div>
+            </div>
+          </div>
+        </article>
+        <article class="voice">
+          <p class="voice__quote">«&nbsp;Nos résidents adorent ne plus chercher leurs colis perdus dans le hall ou à la réception.&nbsp;»</p>
+          <div class="voice__author">
+            <div class="voice__avatar">AT</div>
+            <div>
+              <div class="voice__name">Awa Touré</div>
+              <div class="voice__role">Property Manager · Riviera 3</div>
+            </div>
+          </div>
+        </article>
+        <article class="voice">
+          <p class="voice__quote">«&nbsp;On a divisé par trois nos retours pour adresse introuvable. L'expérience client a complètement changé.&nbsp;»</p>
+          <div class="voice__author">
+            <div class="voice__avatar">MS</div>
+            <div>
+              <div class="voice__name">Mariama Sow</div>
+              <div class="voice__role">COO · Sahel Express</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── CTA ───── -->
+  <section class="section cta-section" id="cta">
+    <div class="container">
+      <div class="cta-card reveal">
+        <span class="eyebrow" style="justify-content:center">Une dernière chose</span>
+        <h2 class="section-title">Prêt à simplifier vos livraisons&nbsp;?</h2>
+        <p class="section-sub">
+          Réservez votre premier locker en moins d'une minute. Ou parlez à
+          notre équipe pour un déploiement marchand.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:32px">
+          <a href="#hero" class="btn btn-primary magnetic" data-magnet="0.4">
+            Rejoindre la liste
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#cta" class="btn btn-ghost magnetic" data-magnet="0.3">
+            Parler à un humain
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── Footer ───── -->
+  <footer class="footer">
+    <div class="footer__row">
+      <div>
+        <img src="afribox-logo-horizontal.svg" alt="Afribox" style="height:24px;margin-bottom:6px;opacity:.7" />
+        <div>&copy; 2026 Afribox. Tous droits réservés.</div>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <div class="footer__h">Produit</div>
+          <a href="#how-it-works">Comment ça marche</a>
+          <a href="#use-cases">Cas d'usage</a>
+          <a href="#network">Réseau</a>
+          <a href="#hero">Application mobile</a>
+        </div>
+        <div>
+          <div class="footer__h">Entreprise</div>
+          <a href="#voices">Avis & témoignages</a>
+          <a href="#cta">Partenaires</a>
+          <a href="#cta">Carrières</a>
+          <a href="#cta">Presse</a>
+        </div>
+        <div>
+          <div class="footer__h">Ressources</div>
+          <a href="#cta">Documentation API</a>
+          <a href="#cta">Aide</a>
+          <a href="#cta">Statut</a>
+          <a href="#cta">Contact</a>
+        </div>
+        <div>
+          <div class="footer__h">Légal</div>
+          <a href="#cta">Mentions légales</a>
+          <a href="#cta">Confidentialité</a>
+          <a href="#cta">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
